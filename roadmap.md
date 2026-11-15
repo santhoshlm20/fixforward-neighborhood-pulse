@@ -1,0 +1,13 @@
+# FixForward AI roadmap
+- [ ] Design system (navy/electric blue/cyan, light+dark toggle)
+- [ ] Database schema, roles, storage, triggers, demo seed data
+- [ ] Auth: sign up/in, demo accounts (citizen/admin/officer), role gates
+- [ ] AI engine (Lovable AI + labelled demo fallback), duplicate detection, priority engine (+tests)
+- [ ] Citizen: dashboard, submit report, my reports, issue details, map, notifications, feedback, community support
+- [ ] Authority: admin dashboard, issue management, priority override, assignment, verification, departments
+- [ ] Officer workspace: progress updates, evidence upload
+- [ ] Insights/charts, hotspots, SLA monitor, trust score
+- [ ] Transparency portal (public, anonymized)
+- [ ] AI civic assistant
+- [ ] English/Tamil
+- [ ] Landing page + head metadata
