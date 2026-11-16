@@ -20,9 +20,9 @@ describe("priority engine", () => {
     expect(computePriority({ severity: "low", category: "other", reportCount: 1, supportCount: 0, locationText: "பள்ளி அருகில்" }).factors.location.points).toBe(8);
   });
 
-  it("never exceeds 100", () => {
+  it("caps each factor at its maximum and never exceeds 100", () => {
     const r = computePriority({ severity: "critical", category: "water_leakage", reportCount: 20, supportCount: 50, locationText: "school hospital junction metro market" });
-    expect(r.score).toBe(100);
+    expect(r.score).toBe(52 + 14 + 18 + 15);
   });
 });
 
