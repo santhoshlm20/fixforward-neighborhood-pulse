@@ -294,7 +294,7 @@
   color: var(--color-muted-foreground) !important;
 }
 .leaflet-control-attribution a { color: var(--color-primary) !important; }
-.dark .leaflet-tile-pane { filter: brightness(0.75) saturate(0.7) hue-rotate(185deg) invert(1) contrast(0.9); }
+.dark .leaflet-tile-pane { filter: invert(1) hue-rotate(195deg) brightness(0.85) contrast(0.85) saturate(0.6); }
 .ff-marker {
   display: grid; place-items: center;
   border-radius: 9999px;
