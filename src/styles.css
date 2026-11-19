@@ -308,3 +308,7 @@
 .ff-marker[data-sev="high"] { background: var(--color-sev-high); }
 .ff-marker[data-sev="critical"] { background: var(--color-sev-critical); animation: var(--animate-pulse-ring); }
 .ff-marker[data-closed="true"] { opacity: 0.55; }
+
+/* Google sign-in button: Google's own light/dark themes (brand requirement) */
+.google-btn { background: #ffffff; color: #1f1f1f; border: 1px solid #747775; font-family: "Google Sans", var(--font-sans); }
+.dark .google-btn { background: #131314; color: #e3e3e3; border-color: #8e918f; }
