@@ -24,6 +24,7 @@ export type Database = {
           officer_id: string | null
           report_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_by?: string | null
           created_at?: string
@@ -78,6 +79,7 @@ export type Database = {
           name_ta: string | null
           sla_hours: number
         }
+        ComputedFields: never
         Insert: {
           categories?: Database["public"]["Enums"]["issue_category"][]
           code: string
@@ -112,6 +114,7 @@ export type Database = {
           report_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -149,6 +152,7 @@ export type Database = {
           id: string
           report_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           author_name?: string | null
@@ -186,6 +190,7 @@ export type Database = {
           report_count: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           area_name?: string | null
           category: Database["public"]["Enums"]["issue_category"]
@@ -219,6 +224,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -260,6 +266,7 @@ export type Database = {
           phone: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -301,6 +308,7 @@ export type Database = {
           updated_at: string
           ward: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -330,6 +338,7 @@ export type Database = {
           report_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -383,7 +392,7 @@ export type Database = {
           notes: string | null
           observed_at: string
           officer_id: string | null
-          priority_factors: Json
+          priority_factors: NonNullable<Json>
           priority_override: number | null
           priority_override_reason: string | null
           priority_reason: string | null
@@ -398,6 +407,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_category?: Database["public"]["Enums"]["issue_category"] | null
           ai_confidence?: number | null
@@ -415,7 +425,7 @@ export type Database = {
           description: string
           duplicate_of?: string | null
           duplicate_reason?: string | null
-          effective_priority?: number | null
+          effective_priority?: never
           id?: string
           image_url?: string | null
           impact_estimate?: string | null
@@ -428,7 +438,7 @@ export type Database = {
           notes?: string | null
           observed_at?: string
           officer_id?: string | null
-          priority_factors?: Json
+          priority_factors?: NonNullable<Json>
           priority_override?: number | null
           priority_override_reason?: string | null
           priority_reason?: string | null
@@ -460,7 +470,7 @@ export type Database = {
           description?: string
           duplicate_of?: string | null
           duplicate_reason?: string | null
-          effective_priority?: number | null
+          effective_priority?: never
           id?: string
           image_url?: string | null
           impact_estimate?: string | null
@@ -473,7 +483,7 @@ export type Database = {
           notes?: string | null
           observed_at?: string
           officer_id?: string | null
-          priority_factors?: Json
+          priority_factors?: NonNullable<Json>
           priority_override?: number | null
           priority_override_reason?: string | null
           priority_reason?: string | null
@@ -538,6 +548,7 @@ export type Database = {
           report_id: string
           to_status: Database["public"]["Enums"]["report_status"] | null
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           actor_label?: string | null
@@ -576,6 +587,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -602,6 +614,7 @@ export type Database = {
           uploaded_by: string | null
           uploader_name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -648,7 +661,7 @@ export type Database = {
         Returns: undefined
       }
       get_public_feedback_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avg_rating: number
           department_id: string
@@ -657,7 +670,7 @@ export type Database = {
         }[]
       }
       get_public_issue_feed: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           area_name: string
           category: Database["public"]["Enums"]["issue_category"]
