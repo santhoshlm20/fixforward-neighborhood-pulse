@@ -146,7 +146,7 @@ export const submitReport = createServerFn({ method: "POST" })
     const recDept = depts?.find((d) => d.code === DEPARTMENT_FOR_CATEGORY[category])?.id ?? null;
 
     // 4) Priority.
-    let primary: { id: string; status: Status; department_id: string | null; officer_id: string | null; cluster_id: string | null; lat: number; lng: number; area_name: string | null } | null = null;
+    let primary = null as { id: string; status: Status; department_id: string | null; officer_id: string | null; cluster_id: string | null; lat: number; lng: number; area_name: string | null } | null;
     let reportCount = 1;
     if (match) {
       const { data: p } = await admin

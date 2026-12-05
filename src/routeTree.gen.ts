@@ -24,7 +24,9 @@ import { Route as AuthenticatedReportRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminDepartmentsRouteImport } from './routes/_authenticated/admin/departments'
 import { Route as AuthenticatedIssuesIdRouteImport } from './routes/_authenticated/issues.$id'
+import { Route as AuthenticatedOfficerIndexRouteImport } from './routes/_authenticated/officer/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -102,18 +104,30 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRouteRoute,
 } as any)
+const AuthenticatedAdminDepartmentsRoute =
+  AuthenticatedAdminDepartmentsRouteImport.update({
+    id: '/departments',
+    path: '/departments',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedIssuesIdRoute = AuthenticatedIssuesIdRouteImport.update({
   id: '/issues/$id',
   path: '/issues/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedOfficerIndexRoute =
+  AuthenticatedOfficerIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedOfficerRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/transparency': typeof TransparencyRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
-  '/officer': typeof AuthenticatedOfficerRouteRoute
+  '/officer': typeof AuthenticatedOfficerRouteRouteWithChildren
   '/assistant': typeof AuthenticatedAssistantRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/insights': typeof AuthenticatedInsightsRoute
@@ -122,14 +136,15 @@ export interface FileRoutesByFullPath {
   '/report': typeof AuthenticatedReportRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/admin/departments': typeof AuthenticatedAdminDepartmentsRoute
   '/issues/$id': typeof AuthenticatedIssuesIdRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/officer/': typeof AuthenticatedOfficerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/transparency': typeof TransparencyRoute
-  '/officer': typeof AuthenticatedOfficerRouteRoute
   '/assistant': typeof AuthenticatedAssistantRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/insights': typeof AuthenticatedInsightsRoute
@@ -138,8 +153,10 @@ export interface FileRoutesByTo {
   '/report': typeof AuthenticatedReportRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/admin/departments': typeof AuthenticatedAdminDepartmentsRoute
   '/issues/$id': typeof AuthenticatedIssuesIdRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/officer': typeof AuthenticatedOfficerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -148,7 +165,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/transparency': typeof TransparencyRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
-  '/_authenticated/officer': typeof AuthenticatedOfficerRouteRoute
+  '/_authenticated/officer': typeof AuthenticatedOfficerRouteRouteWithChildren
   '/_authenticated/assistant': typeof AuthenticatedAssistantRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/insights': typeof AuthenticatedInsightsRoute
@@ -157,8 +174,10 @@ export interface FileRoutesById {
   '/_authenticated/report': typeof AuthenticatedReportRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/admin/departments': typeof AuthenticatedAdminDepartmentsRoute
   '/_authenticated/issues/$id': typeof AuthenticatedIssuesIdRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/officer/': typeof AuthenticatedOfficerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -176,14 +195,15 @@ export interface FileRouteTypes {
     | '/report'
     | '/reports'
     | '/settings'
+    | '/admin/departments'
     | '/issues/$id'
     | '/admin/'
+    | '/officer/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/transparency'
-    | '/officer'
     | '/assistant'
     | '/dashboard'
     | '/insights'
@@ -192,8 +212,10 @@ export interface FileRouteTypes {
     | '/report'
     | '/reports'
     | '/settings'
+    | '/admin/departments'
     | '/issues/$id'
     | '/admin'
+    | '/officer'
   id:
     | '__root__'
     | '/'
@@ -210,8 +232,10 @@ export interface FileRouteTypes {
     | '/_authenticated/report'
     | '/_authenticated/reports'
     | '/_authenticated/settings'
+    | '/_authenticated/admin/departments'
     | '/_authenticated/issues/$id'
     | '/_authenticated/admin/'
+    | '/_authenticated/officer/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -328,6 +352,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/departments': {
+      id: '/_authenticated/admin/departments'
+      path: '/departments'
+      fullPath: '/admin/departments'
+      preLoaderRoute: typeof AuthenticatedAdminDepartmentsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/issues/$id': {
       id: '/_authenticated/issues/$id'
       path: '/issues/$id'
@@ -335,15 +366,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIssuesIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/officer/': {
+      id: '/_authenticated/officer/'
+      path: '/'
+      fullPath: '/officer/'
+      preLoaderRoute: typeof AuthenticatedOfficerIndexRouteImport
+      parentRoute: typeof AuthenticatedOfficerRouteRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminDepartmentsRoute: typeof AuthenticatedAdminDepartmentsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
+    AuthenticatedAdminDepartmentsRoute: AuthenticatedAdminDepartmentsRoute,
     AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   }
 
@@ -352,9 +392,23 @@ const AuthenticatedAdminRouteRouteWithChildren =
     AuthenticatedAdminRouteRouteChildren,
   )
 
+interface AuthenticatedOfficerRouteRouteChildren {
+  AuthenticatedOfficerIndexRoute: typeof AuthenticatedOfficerIndexRoute
+}
+
+const AuthenticatedOfficerRouteRouteChildren: AuthenticatedOfficerRouteRouteChildren =
+  {
+    AuthenticatedOfficerIndexRoute: AuthenticatedOfficerIndexRoute,
+  }
+
+const AuthenticatedOfficerRouteRouteWithChildren =
+  AuthenticatedOfficerRouteRoute._addFileChildren(
+    AuthenticatedOfficerRouteRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
-  AuthenticatedOfficerRouteRoute: typeof AuthenticatedOfficerRouteRoute
+  AuthenticatedOfficerRouteRoute: typeof AuthenticatedOfficerRouteRouteWithChildren
   AuthenticatedAssistantRoute: typeof AuthenticatedAssistantRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedInsightsRoute: typeof AuthenticatedInsightsRoute
@@ -368,7 +422,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
-  AuthenticatedOfficerRouteRoute: AuthenticatedOfficerRouteRoute,
+  AuthenticatedOfficerRouteRoute: AuthenticatedOfficerRouteRouteWithChildren,
   AuthenticatedAssistantRoute: AuthenticatedAssistantRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedInsightsRoute: AuthenticatedInsightsRoute,

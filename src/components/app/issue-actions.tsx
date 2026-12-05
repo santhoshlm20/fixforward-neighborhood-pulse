@@ -27,7 +27,7 @@ function useRefresh(id: string) {
   };
 }
 
-async function setStatus(id: string, status: Status, reason: string, extra: Partial<Report> = {}) {
+async function setStatus(id: string, status: Status, reason: string, extra: Omit<Partial<Report>, "effective_priority"> = {}) {
   const { error } = await supabase.from("reports").update({ status, status_reason: reason, ...extra }).eq("id", id);
   if (error) throw new Error(error.message);
 }

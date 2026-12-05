@@ -34,7 +34,7 @@ export const myReportsQuery = (userId: string) =>
 export const reportQuery = (id: string) =>
   queryOptions({
     queryKey: ["report", id],
-    queryFn: () => unwrap(supabase.from("reports").select("*").eq("id", id).maybeSingle()),
+    queryFn: async (): Promise<Report | null> => unwrap<Report | null>(supabase.from("reports").select("*").eq("id", id).maybeSingle()),
   });
 
 export const duplicatesQuery = (primaryId: string) =>
